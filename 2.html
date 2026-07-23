@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <P id="textnya"></P>
+    <!-- untuk type text -->
+    <input type="text" id="text2">
+    <button onclick="tampil()">klik</button>
+    <p id="textnya"></p>
+    <script>
+        //innerhtml untuk memasukan kata2 ke dalam html dalam javascript (kalau bukan inputan)
+        // document.getElementById("textnya").innerHTML ="Ini sedang belajar javascript";
+        //kalau inputan menggunakan value
+        //getelement itu untuk jembatan penghubung html ke js
+        //queyselector pake tanda klo id menggunakan # dan class menggunakan .
+        // document.getElementById("#text2").value = "ini value input";
+
+        function tampil(){
+            let inputan = document.getElementById("text2").value;
+            // console.log(inputan);
+            document.getElementById("textnya").innerHTML = inputan;
+        }
+    </script>
+</body>
+</html>

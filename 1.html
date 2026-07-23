@@ -8,16 +8,66 @@
 <body>
     <script>
         // variabel (penampung nilai pada data)
-    // nama adalah variabel dan pak tri adalah data
-    // deklarasi var : var, let, const
-    // var bisa diubah, let juga bisa diubah namun tidak dengan const karena nilainya tetap (var adalah versi jaman dahulu dan let versi sekarang.)
-    // console untuk debbuging
-    // untuk mengecek variable sudah masuk atau belum
-    let nama = "pak tri";
-    nama = "budi";
-    const nilai = 10; //error jika ditulis nilai lain selain 10
-    console.log(nama);
-    console.log(nilai); 
+        // nama adalah variabel dan pak tri adalah data
+        // deklarasi var : var, let, const
+        // var bisa diubah, let juga bisa diubah namun tidak dengan const karena nilainya tetap (var adalah versi jaman dahulu dan let versi sekarang.)
+        // console untuk debbuging
+        // untuk mengecek variable sudah masuk atau belum
+        let nama = "pak tri";
+        nama = "budi";
+        const nilai = 10;//error jika ditulis nilai lain selain 10
+        const daftarbuku= [
+            {id:1, judul:"Hari-hari belajar", stock: 5}, //index 0
+            {id:2, judul:"Mari belajar coding", stock:6} //index 1
+            //ini adalah aray
+        ]; //id judul dan stock adalah kunci 
+        daftarbuku.push({id:3, judul:"Komik sinchan", stock:7}); //index 2
+        for (let i =0; i < daftarbuku.length; i++) { //jumlah data
+            console.log(`index ke - ${i} ${daftarbuku[i].judul}`);
+        } //untuk for bisa menggunakan let dan jangan menggunakan const
+        console.log(daftarbuku[0].id);
+        console.log(daftarbuku[1]);
+        console.log(daftarbuku[2]);
+        console.log(daftarbuku[3]); //undefined
+        // menggunakan backtip `` menggunakan dolar dan kurung kurawel
+        //concat
+        const namaDepan = "Sule"; 
+        const namaBelakang = "Raharjo";
+        const gabungan =` Nama Saya Adalah ${namaDepan} ${namaBelakang}`;
+        //$ untuk menurunkan variable 
+        // console.log(namaDepan + " " + namaBelakang);
+        //*, /,+,-
+        console.log(gabungan);
+        //array dimulai dari index nol
+        // console.log(nama);
+        // console.log(nilai);
+
+        //aritmatic
+        let angka1=15;
+        let angka2=50;
+        let hasilkali = angka1*angka2;
+        console.log(hasilkali);
+        let hasiltambah = angka1+angka2;
+        console.log(`Hasil penjumlahan dari ${angka1} + ${angka2} = ${hasiltambah}`);
+        let hasilbagi=angka1/angka2;
+        console.log(`Hasil pembagian dari ${angka1} / ${angka2} = ${hasilbagi}`);
+        let hasilkurang =angka1 - angka2;
+        console.log(`Hasil pengurangan dari ${angka1} - ${angka2} = ${hasilkurang}`);
+
+        let umur= "35";
+        //parsing berguna untuk menggubah data string misal parsing = parseIn ke integer
+        let parsing = parseInt(umur);
+        console.log(umur + 8); //358
+        console.log( parsing + 8); //43
+
+        //JSON (javascript object notation)
+        //JSON.parse untuk mengirim data untuk jadi array
+        //server akan mengirimkan data bertipe string lalu di js client/fe nangkep
+        //dan diubah menjadi json (object)
+        let dataDariServer = '{"nama": "bono", "umur" : "40"}';
+        console.log(dataDariServer.nama);
+        let dataUser = JSON.parse(dataDariServer);
+        console.log(dataUser);
     </script>
 </body>
 </html>

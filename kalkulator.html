@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator JS</title>
+</head>
+<body>
+    <form action="" method="post" onsubmit="return false">
+        <input  type="number" id="angka1"></input>
+        <select id="operator" required>
+            <option value="">pilih operasi hitungan</option>
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input type="number" id="angka2"></input>
+        <button onclick="hasilhitung()">Hitung</button>
+    </form>
+    <p id="hasil">Hasilnya adalah: 0</p>
+    <!-- kurang -->
+    <!-- <input  type="number" id="angka1-kurang"></input>
+    <input type="number" id="angka2-kurang"></input>
+    <button onclick="kurang()">kurang</button>
+    <p id="hasilkurang">Hasilnya adalah: 0</p> -->
+    <!-- kali -->
+    <!-- <input  type="number" id="angka1-kali"></input>
+    <input type="number" id="angka2-kali"></input>
+    <button onclick="kali()">kali</button>
+    <p id="hasilkali">Hasilnya adalah: 0</p> -->
+    <!-- bagi -->
+    <!-- <input  type="number" id="angka1-bagi"></input>
+    <input type="number" id="angka2-bagi"></input>
+    <button onclick="bagi()">bagi</button>
+    <p id="hasilbagi">Hasilnya adalah: 0</p> -->
+    <script>
+        function hasilhitung(){
+            let nomor1 = parseFloat(document.getElementById("angka1").value) ;
+            let nomor2 = parseFloat(document.getElementById("angka2").value);
+            let opt = document.getElementById("operator").value;
+            let hasil = 0;
+            //menggunakan if
+            if (isNaN (nomor1) || isNaN (nomor2)){
+                return alert("masukan angkanya terlebih dahulu");
+            }
+            if (opt == "+"){
+                hasil = nomor1 + nomor2;
+            }else if(opt == "-"){
+                hasil = nomor1 - nomor2;
+            }else if (opt == "*"){
+                hasil = nomor1 * nomor2;
+            }else if(opt == "/"){
+                //&& DAN untuk membandingkan nilai pada nomor1 dan nomor2 jika hasilnya
+                //sama-sama dengan nol maka akan mengeluarkan hasil Nan, dan Nan ini diubah
+                //jadi "0 sama 0 tidak bisa dibagi, belajar lagi"
+                // if (nomor1 == 0 && nomor2 == 0){
+                //     document.getElementById("hasil").innerHTML = "0 sama 0 tidak bisa dibagi, belajar lagi👀";
+                //     return
+                // }
+                //ini untuk pembagian 1 dibagi 0 yang dimana
+                //hasilnya adalah infinity 
+                // if (nomor1 == 0){
+                //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
+                //     return
+                // }
+                // if (nomor2 == 0){
+                //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
+                //     return
+                // }
+                hasil = (nomor1 == 0 && nomor2 == 0) ? "0 sama 0 tidak bisa dibagi." : (nomor2 == 0) ? "Error." : nomor1 / nomor2;
+            }else{
+                hasil =0;
+            }
+            document.getElementById("hasil").innerHTML = `Hasilnya adalah: ${hasil}`;
+        }
+        // function jumlah(){
+        //     let nomor1 = parseFloat(document.getElementById("angka1-jumlah").value);
+        //     let nomor2 = parseFloat(document.getElementById("angka2-jumlah").value);
+        //     const hasiljumlah = nomor1 + nomor2;
+        //     // console.log(hasiljumlah);
+        //     document.getElementById("hasiljumlah").innerHTML = `Hasilnya adalah: ${hasiljumlah}`;
+        // }
+        // function kurang(){
+        //     let nomor1 = parseFloat(document.getElementById("angka1-kurang").value);
+        //     let nomor2 = parseFloat(document.getElementById("angka2-kurang").value);
+        //     const hasilkurang = nomor1 - nomor2;
+        //     // console.log(hasiljumlah);
+        //     document.getElementById("hasilkurang").innerHTML = `Hasilnya adalah: ${hasilkurang}`;
+        // }
+        // function kali(){
+        //     let nomor1 = parseFloat(document.getElementById("angka1-kali").value);
+        //     let nomor2 = parseFloat(document.getElementById("angka2-kali").value);
+        //     const hasilkali = nomor1 * nomor2;
+        //     // console.log(hasiljumlah);
+        //     document.getElementById("hasilkali").innerHTML = `Hasilnya adalah: ${hasilkali}`;
+        // }
+        // function bagi(){
+        //     let nomor1 = parseFloat(document.getElementById("angka1-bagi").value);
+        //     let nomor2 = parseFloat(document.getElementById("angka2-bagi").value);
+        //     const hasilbagi = nomor1 / nomor2;
+        //     // console.log(hasiljumlah);
+        //     document.getElementById("hasilbagi").innerHTML = `Hasilnya adalah: ${hasilbagi}`;
+        // }
+    </script>
+</body>
+</html>
