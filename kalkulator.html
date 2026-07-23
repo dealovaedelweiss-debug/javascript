@@ -41,37 +41,56 @@
             let opt = document.getElementById("operator").value;
             let hasil = 0;
             //menggunakan if
-            if (isNaN (nomor1) || isNaN (nomor2)){
-                return alert("masukan angkanya terlebih dahulu");
+            // if (isNaN (nomor1) || isNaN (nomor2)){
+            //     return alert("masukan angkanya terlebih dahulu");
+            // }
+            // if (opt == "+"){
+            //     hasil = nomor1 + nomor2;
+            // }else if(opt == "-"){
+            //     hasil = nomor1 - nomor2;
+            // }else if (opt == "*"){
+            //     hasil = nomor1 * nomor2;
+            // }else if(opt == "/"){
+            //     //&& DAN untuk membandingkan nilai pada nomor1 dan nomor2 jika hasilnya
+            //     //sama-sama dengan nol maka akan mengeluarkan hasil Nan, dan Nan ini diubah
+            //     //jadi "0 sama 0 tidak bisa dibagi, belajar lagi"
+            //     // if (nomor1 == 0 && nomor2 == 0){
+            //     //     document.getElementById("hasil").innerHTML = "0 sama 0 tidak bisa dibagi, belajar lagi👀";
+            //     //     return
+            //     // }
+            //     //ini untuk pembagian 1 dibagi 0 yang dimana
+            //     //hasilnya adalah infinity 
+            //     // if (nomor1 == 0){
+            //     //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
+            //     //     return
+            //     // }
+            //     // if (nomor2 == 0){
+            //     //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
+            //     //     return
+            //     // }
+            //     hasil = (nomor1 == 0 && nomor2 == 0) ? "0 sama 0 tidak bisa dibagi." : (nomor2 == 0) ? "Error." : nomor1 / nomor2;
+            // }else{
+            //     hasil =0;
+            // }
+            // switch case to the point kalo if dibaca satu2 dri atas
+            //sama2 kondisi
+            switch(opt){
+                case "+":
+                    hasil = nomor1 + nomor2;
+                    break;
+                case "-":
+                    hasil = nomor1 - nomor2;
+                    break;
+                case "*":
+                    hasil = nomor1 * nomor2;
+                    break;
+                case "/":
+                    hasil = hasil = (nomor1 == 0 && nomor2 == 0) ? "0 sama 0 tidak bisa dibagi." : (nomor2 == 0) ? "Error." : nomor1 / nomor2;
+                    break;
+                default:
+                    break;
             }
-            if (opt == "+"){
-                hasil = nomor1 + nomor2;
-            }else if(opt == "-"){
-                hasil = nomor1 - nomor2;
-            }else if (opt == "*"){
-                hasil = nomor1 * nomor2;
-            }else if(opt == "/"){
-                //&& DAN untuk membandingkan nilai pada nomor1 dan nomor2 jika hasilnya
-                //sama-sama dengan nol maka akan mengeluarkan hasil Nan, dan Nan ini diubah
-                //jadi "0 sama 0 tidak bisa dibagi, belajar lagi"
-                // if (nomor1 == 0 && nomor2 == 0){
-                //     document.getElementById("hasil").innerHTML = "0 sama 0 tidak bisa dibagi, belajar lagi👀";
-                //     return
-                // }
-                //ini untuk pembagian 1 dibagi 0 yang dimana
-                //hasilnya adalah infinity 
-                // if (nomor1 == 0){
-                //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
-                //     return
-                // }
-                // if (nomor2 == 0){
-                //     document.getElementById("hasil").innerHTML = "error: hasilnya tak terbatas!🐱‍🐉";
-                //     return
-                // }
-                hasil = (nomor1 == 0 && nomor2 == 0) ? "0 sama 0 tidak bisa dibagi." : (nomor2 == 0) ? "Error." : nomor1 / nomor2;
-            }else{
-                hasil =0;
-            }
+
             document.getElementById("hasil").innerHTML = `Hasilnya adalah: ${hasil}`;
         }
         // function jumlah(){

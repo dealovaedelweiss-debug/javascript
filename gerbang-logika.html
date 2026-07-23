@@ -14,6 +14,46 @@
         //FALSE TRUE    FALSE
         //TRUE  TRUE    TRUE
         //FALSE FALSE   FALSE
+
+        //OR SIMBOL DALAM JS ||
+        //X     Y       RESULT
+        //TRUE  FALSE   TRUE
+        //FALSE TRUE    TRUE
+        //TRUE  TRUE    TRUE
+        //FALSE FALSE   FALSE
+        //kesimpulan kalau salah satu false dia akan mencari yang true
+
+        //operator perbandingan kesamaan 
+        //==  : melakukan kesamaan value 1 dengan value yang lain. (tidak menyamakan type datanya)
+        //=== : melakukan kesamaan value 1 dengan value yang lain. (menyamakan type datanya)
+
+        let usianya = "25";
+        if(usianya === 25){
+            console.log("true");
+        }else {
+            console.log("false");
+        }
+        //operator  perbandingan ketidaksamaan, mengecek beda nilai  
+        //!= : tidak ngecek type data
+        //!== : ngecek type data
+        // console.log(5 !== "5"); //5 tidak sama dengan 5 (false)
+        // console.log(5 !== "5"); //
+
+        let a = 4; //type data integer
+        let b = "4"; //type data string
+        
+        console.log(a != b); //false karena nilainya sama
+        console.log(b !== a); //true karena type datanya beda
+
+        //operator 
+        // >
+        // >=
+        // <
+        // <=
+        console.log(`4 > 1 ${4 > 1}`);
+        console.log(`4 >= 4 ${4 >= 4}`);
+        console.log(`4 < 1 ${4 < 1}`);
+        console.log(`4 <= 1 ${4 <= 4}`);
     </script>
 </body>
 </html>
