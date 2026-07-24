@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme</title>
+</head>
+<body class="bdy">
+    <form action="" method="post">
+        <select name="" id="pilih-tema">
+            <option value=""></option>
+            <option value="terang">Kuning</option>
+            <option value="gelap">Pink</option>
+            <option value="biru">Biru</option>
+        </select>
+        <button type="submit"  id="form-tema">Ganti Warnanya</button>
+        <p id="keterangan">ga ada warna boring🥱</p>
+        <!-- <p value="kuning" id="warna">Selamat siang, terang sekali😁</p>
+        <p value="pink" id="warna">Happy pinky pie🤞</p>
+        <p value="blue" id="warna">blue bloop bloop🐋🐟</p> -->
+    </form>
+    <script>
+        let form_tema = document.getElementById("form-tema");
+        let pilih_tema = document.getElementById("pilih-tema");
+        const body = document.querySelector(".bdy");
+        form_tema.addEventListener("click", function(e){
+            e.preventDefault();
+            let pilihTemanya = pilih_tema.value
+            
+            if (pilihTemanya == "terang"){
+                body.style.backgroundColor = "yellow";
+                keterangan.innerText = "Selamat siang, terang sekali😁";
+                keterangan.style.color = "black";
+            }else if (pilihTemanya == "gelap"){
+                body.style.backgroundColor = "pink";
+                keterangan.innerText = "Happy pinky pie🤞";
+                keterangan.style.color = "black";
+            }else{
+                body.style.backgroundColor = "blue";
+                keterangan.innerText = "blue bloop bloop🐋🐟";
+                keterangan.style.color = "white";
+            }
+        });
+    </script>
+</body>
+</html>

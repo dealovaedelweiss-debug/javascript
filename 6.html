@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Prodi</th>
+                <th>Gender</th>
+                <th>Alamat</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="table-mhs">
+            <!-- datanya akan dirender disini -->
+        </tbody>
+    </table>
+    <script>
+        //datanya menggunakan array
+        const students =[
+            {
+                nim:"15256312",
+                nama: "Keylous",
+                prodi: "Teknik Informatika",
+                gender: "Laki-Laki",
+                alamat: "Menteng"
+            },
+            {
+                nim:"15256818",
+                nama: "elio",
+                prodi: "Teknik Metalurgi",
+                gender: "Laki-Laki",
+                alamat: "jagakarsa"
+            }
+        ];
+        let table_mhs = document.getElementById("table-mhs");
+            function renderData(){
+        table_mhs.innerHTML=""; //render itu mengubah data mentah yang bisa dilihat
+        for (let i = 0; i < students.length; i++) {
+            let baris = document.createElement("tr");
+            baris.innerHTML = `
+            <td>${students[i].nim}</td>
+            <td>${students[i].nama}</td>
+            <td>${students[i].prodi}</td>
+            <td>${students[i].gender}</td>
+            <td>${students[i].alamat}</td>
+            <td>
+            <button class="btn-hps" data-hapus='${i}'>Hapus</button>    
+            </td>
+            `;
+            table_mhs.appendChild(baris);
+        }
+            }
+        //aksi hapus 
+        table_mhs.addEventListener("click", function(e){
+        if (e.target.classList.contains("btn-hps")) {
+            let iData = e.target.getAttribute("data-hapus");
+            students.splice(iData,1);
+            renderData();
+        // table_mhs.innerHTML=""; //render itu mengubah data mentah yang bisa dilihat
+        // for (let i = 0; i < students.length; i++) {
+        //     let baris = document.createElement("tr");
+        //     baris.innerHTML = `
+        //     <td>${students[i].nim}</td>
+        //     <td>${students[i].nama}</td>
+        //     <td>${students[i].prodi}</td>
+        //     <td>${students[i].gender}</td>
+        //     <td>${students[i].alamat}</td>
+        //     <td>
+        //     <button class="btn-hps" data-hapus='${i}'>Hapus</button>    
+        //     </td>
+        //     `;
+        //     table_mhs.appendChild(baris);
+        // }
+        }
+        })
+        renderData();
+    </script>
+</body>
+</html>

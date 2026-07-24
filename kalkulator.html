@@ -16,7 +16,8 @@
             <option value="/">/</option>
         </select>
         <input type="number" id="angka2"></input>
-        <button onclick="hasilhitung()">Hitung</button>
+        <button id="btn" >Hitung</button>
+        <!-- onclick="hasilhitung()" -->
     </form>
     <p id="hasil">Hasilnya adalah: 0</p>
     <!-- kurang -->
@@ -35,7 +36,12 @@
     <button onclick="bagi()">bagi</button>
     <p id="hasilbagi">Hasilnya adalah: 0</p> -->
     <script>
-        function hasilhitung(){
+        let btn = document.getElementById("btn");
+        btn.addEventListener("click", hasilhitung);
+        function hasilhitung(event){
+            // event untuk mencegah agar web browser melakukan refresh otomatis 
+            event.preventDefault();
+
             let nomor1 = parseFloat(document.getElementById("angka1").value) ;
             let nomor2 = parseFloat(document.getElementById("angka2").value);
             let opt = document.getElementById("operator").value;
@@ -56,7 +62,7 @@
             //     //jadi "0 sama 0 tidak bisa dibagi, belajar lagi"
             //     // if (nomor1 == 0 && nomor2 == 0){
             //     //     document.getElementById("hasil").innerHTML = "0 sama 0 tidak bisa dibagi, belajar lagi👀";
-            //     //     return
+            //     //     returnn
             //     // }
             //     //ini untuk pembagian 1 dibagi 0 yang dimana
             //     //hasilnya adalah infinity 
